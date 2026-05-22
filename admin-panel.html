@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Admin · Embriões Elite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin-panel.css">
+</head>
+
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-dna"></i></div>
+      <div class="brand-name">Embriões<span>Elite</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">PRINCIPAL</div>
+      <button class="nav-item active" data-tab="dashboard">
+        <i class="fas fa-chart-pie"></i>
+        <span>Dashboard</span>
+        <div class="nav-indicator"></div>
+      </button>
+      <button class="nav-item" data-tab="produtos">
+        <i class="fas fa-syringe"></i>
+        <span>Embriões</span>
+      </button>
+      <button class="nav-item" data-tab="estoque">
+        <i class="fas fa-boxes-stacked"></i>
+        <span>Estoque</span>
+        <span class="nav-badge" id="stockBadge" style="display:none">!</span>
+      </button>
+
+      <div class="nav-label" style="margin-top:1.5rem;">FERRAMENTAS</div>
+      <button class="nav-item" data-tab="ia">
+        <i class="fas fa-brain"></i>
+        <span>Respostas IA</span>
+      </button>
+      <button class="nav-item" data-tab="leads">
+        <i class="fas fa-users"></i>
+        <span>Leads</span>
+        <span class="nav-count" id="leadsCount">0</span>
+      </button>
+      <button class="nav-item" data-tab="vendas">
+        <i class="fas fa-chart-line"></i>
+        <span>Vendas</span>
+      </button>
+
+      <div class="nav-label" style="margin-top:1.5rem;">SISTEMA</div>
+      <button class="nav-item" data-tab="config">
+        <i class="fas fa-gear"></i>
+        <span>Configurações</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+        <div class="user-details">
+          <span class="user-name" id="sidebarUser">admin</span>
+          <span class="user-role">Administrador</span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" title="Sair">
+        <i class="fas fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-breadcrumb">
+          <span class="breadcrumb-parent">Admin</span>
+          <i class="fas fa-chevron-right"></i>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="topbarTime"></div>
+        <a href="index.html" class="site-link" target="_blank">
+          <i class="fas fa-arrow-up-right-from-square"></i>
+          Ver site
+        </a>
+        <button class="topbar-logout" id="topbarLogout">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="panel-header">
+          <h2>Dashboard</h2>
+          <p>Visão geral do sistema em tempo real</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-fire"></i> Mais visualizados</h3>
+            </div>
+            <div class="top-products" id="topProducts"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-triangle-exclamation"></i> Estoque crítico</h3>
+            </div>
+            <div class="low-stock-list" id="lowStockList"></div>
+          </div>
+          <div class="dash-card" style="grid-column: 1 / -1;">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-comment-dots"></i> Últimos leads</h3>
+            </div>
+            <div class="recent-leads" id="recentLeads"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-produtos">
+        <div class="panel-header">
+          <h2>Gerenciar Embriões</h2>
+          <p>Cadastre, edite e remova embriões do catálogo</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn-primary" id="btnNewProduct">
+            <i class="fas fa-plus"></i> Novo Embrião
+          </button>
+          <div class="search-inline">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="productSearch" placeholder="Buscar embrião...">
+          </div>
+        </div>
+
+        <div class="form-card" id="productForm" style="display:none">
+          <div class="form-card-header">
+            <h3 id="formTitle">Novo Embrião</h3>
+            <button class="btn-icon-only" id="closeProductForm"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="form-grid">
+            <input type="hidden" id="productId">
+            <div class="form-field">
+              <label>Raça *</label>
+              <input type="text" id="prodBreed" placeholder="Ex: Nelore" maxlength="60" required>
+            </div>
+            <div class="form-field">
+              <label>Nome do embrião *</label>
+              <input type="text" id="prodName" placeholder="Ex: Nelore PO" maxlength="80" required>
+            </div>
+            <div class="form-field full-width">
+              <label>Genética</label>
+              <input type="text" id="prodGenetics" placeholder="Ex: Touro: Garouro | Doadora: JADE FIV" maxlength="200">
+            </div>
+            <div class="form-field">
+              <label>Preço (R$) *</label>
+              <input type="number" id="prodPrice" placeholder="3800" min="0" max="9999999" step="1" required>
+            </div>
+            <div class="form-field">
+              <label>Estoque *</label>
+              <input type="number" id="prodStock" placeholder="10" min="0" max="99999" step="1" required>
+            </div>
+            <div class="form-field">
+              <label>Sexo</label>
+              <select id="prodSex">
+                <option value="Fêmea">Fêmea</option>
+                <option value="Macho">Macho</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Parcelamento</label>
+              <input type="text" id="prodInstallment" placeholder="12x R$ 350" maxlength="60">
+            </div>
+            <div class="form-field full-width">
+              <label>URL da imagem</label>
+              <input type="url" id="prodImage" placeholder="https://..." maxlength="500">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="saveProductBtn"><i class="fas fa-floppy-disk"></i> Salvar</button>
+            <button class="btn-ghost" id="cancelProductBtn">Cancelar</button>
+          </div>
+          <div class="form-feedback" id="productFeedback" style="display:none"></div>
+        </div>
+
+        <div class="data-table-wrapper">
+          <table class="data-table" id="productsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Embrião</th>
+                <th>Raça</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Sexo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-estoque">
+        <div class="panel-header">
+          <h2>Controle de Estoque</h2>
+          <p>Produtos sem estoque e reabastecimento</p>
+        </div>
+        <div id="outOfStockContent"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-ia">
+        <div class="panel-header">
+          <h2>Respostas da IA</h2>
+          <p>Configure as respostas automáticas do chatbot</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn-primary" id="btnNewIa">
+            <i class="fas fa-plus"></i> Nova Regra
+          </button>
+        </div>
+
+        <div class="form-card" id="iaForm" style="display:none">
+          <div class="form-card-header">
+            <h3>Nova Regra de Resposta</h3>
+            <button class="btn-icon-only" id="closeIaForm"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="form-grid">
+            <div class="form-field full-width">
+              <label>Palavras-chave (separadas por vírgula)</label>
+              <input type="text" id="iaKeywords" placeholder="preço, quanto custa, valor" maxlength="300">
+            </div>
+            <div class="form-field full-width">
+              <label>Resposta da IA</label>
+              <textarea id="iaAnswer" rows="4" placeholder="Nossos embriões variam de R$ 3.800..."
+                maxlength="1000"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="saveIaBtn"><i class="fas fa-floppy-disk"></i> Salvar</button>
+            <button class="btn-ghost" id="cancelIaBtn">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrapper">
+          <table class="data-table" id="iaTable">
+            <thead>
+              <tr>
+                <th>Palavras-chave</th>
+                <th>Resposta</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="iaTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-leads">
+        <div class="panel-header">
+          <h2>Leads do Chat</h2>
+          <p>Mensagens capturadas pelo assistente IA</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn-ghost" id="clearLeadsBtn">
+            <i class="fas fa-trash"></i> Limpar leads
+          </button>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table" id="leadsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Data/Hora</th>
+                <th>Mensagem</th>
+                <th>Origem</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-vendas">
+        <div class="panel-header">
+          <h2>Histórico de Vendas</h2>
+          <p>Monitoramento de performance comercial</p>
+        </div>
+
+        <div class="period-tabs" id="periodTabs">
+          <button class="period-tab active" data-period="diario">Hoje</button>
+          <button class="period-tab" data-period="semanal">7 dias</button>
+          <button class="period-tab" data-period="mensal">Mês</button>
+        </div>
+
+        <div class="vendas-kpis" id="vendasKpis"></div>
+
+        <div class="panel-actions" style="margin-top:1.5rem;">
+          <button class="btn-ghost" id="zerarVendasBtn">
+            <i class="fas fa-rotate-left"></i> Zerar vendas do dia
+          </button>
+          <button class="btn-ghost" id="exportVendasBtn">
+            <i class="fas fa-download"></i> Exportar JSON
+          </button>
+        </div>
+
+        <div class="data-table-wrapper" style="margin-top:1rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Vendas</th>
+                <th>Valor Total</th>
+              </tr>
+            </thead>
+            <tbody id="vendasTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="total-bar">
+          Total geral: <strong id="totalGeralVendas">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-config">
+        <div class="panel-header">
+          <h2>Configurações</h2>
+          <p>Segurança, credenciais e backup</p>
+        </div>
+
+        <div class="config-grid">
+          <div class="form-card">
+            <div class="form-card-header">
+              <h3><i class="fas fa-shield-halved"></i> Credenciais</h3>
+            </div>
+            <form id="configForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>Novo usuário</label>
+                  <input type="text" id="newUser" placeholder="admin" maxlength="50" autocomplete="off">
+                </div>
+                <div class="form-field">
+                  <label>Nova senha</label>
+                  <input type="password" id="newPass" placeholder="••••••••" maxlength="128"
+                    autocomplete="new-password">
+                </div>
+                <div class="form-field">
+                  <label>Confirmar senha</label>
+                  <input type="password" id="confirmPass" placeholder="••••••••" maxlength="128">
+                </div>
+                <div class="form-field">
+                  <label>E-mail de recuperação</label>
+                  <input type="email" id="recoveryEmail" placeholder="admin@exemplo.com" maxlength="200">
+                </div>
+              </div>
+              <div class="form-actions" style="margin-top:1rem;">
+                <button type="submit" class="btn-primary">
+                  <i class="fas fa-floppy-disk"></i> Salvar credenciais
+                </button>
+              </div>
+              <div class="form-feedback" id="configFeedback" style="display:none"></div>
+            </form>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-header">
+              <h3><i class="fas fa-database"></i> Dados & Backup</h3>
+            </div>
+            <div class="config-actions">
+              <button class="btn-ghost config-action-btn" id="exportDataBtn">
+                <i class="fas fa-download"></i>
+                <div>
+                  <strong>Exportar backup</strong>
+                  <span>Baixar todos os dados em JSON</span>
+                </div>
+              </button>
+              <button class="btn-danger-soft config-action-btn" id="restaurarPadraoBtn">
+                <i class="fas fa-rotate-left"></i>
+                <div>
+                  <strong>Restaurar padrão</strong>
+                  <span>Apaga todos os dados e restaura produtos iniciais</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="admin-panel.js"></script>
+</body>
+
+</html>

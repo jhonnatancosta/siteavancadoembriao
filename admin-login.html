@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acesso Seguro · Embriões Elite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+
+  <!-- Partículas de fundo -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Grid decorativo -->
+  <div class="grid-overlay"></div>
+
+  <!-- Barra lateral decorativa -->
+  <div class="side-accent">
+    <div class="side-text">EMBRIÕES ELITE · SISTEMA ADMINISTRATIVO · v2.0</div>
+  </div>
+
+  <main class="main-wrapper">
+
+    <!-- Painel esquerdo com info -->
+    <div class="info-panel">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <i class="fas fa-dna"></i>
+        </div>
+        <div class="brand-name">Embriões<span>Elite</span></div>
+      </div>
+
+      <div class="info-content">
+        <div class="info-badge">SISTEMA ADMIN</div>
+        <h1 class="info-title">Painel de<br>Controle <span class="highlight">Central</span></h1>
+        <p class="info-subtitle">Gerencie genética, estoque, leads e performance do seu negócio em tempo real.</p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Gestão completa de produtos</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Controle de estoque em tempo real</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Dashboard de vendas e leads</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Configuração de IA de atendimento</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-footer">
+        <div class="security-badge">
+          <i class="fas fa-shield-check"></i>
+          <span>Conexão segura · SHA-256</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel de login -->
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="card-header">
+          <div class="lock-icon">
+            <i class="fas fa-lock" id="lockIcon"></i>
+          </div>
+          <h2>Acesso Restrito</h2>
+          <p>Insira suas credenciais para continuar</p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate autocomplete="off">
+          <!-- Campo honeypot anti-bot (oculto) -->
+          <input type="text" name="email_address" id="honeypot" tabindex="-1" autocomplete="off" style="display:none!important; opacity:0; position:absolute; top:-9999px;">
+
+          <div class="field-group">
+            <label for="username">
+              <i class="fas fa-user"></i>
+              Usuário
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Seu nome de usuário"
+                required
+                autocomplete="username"
+                maxlength="50"
+                spellcheck="false"
+              >
+              <div class="input-line"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="password">
+              <i class="fas fa-key"></i>
+              Senha
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••"
+                required
+                autocomplete="current-password"
+                maxlength="128"
+              >
+              <button type="button" class="toggle-pass" id="togglePass" aria-label="Mostrar senha">
+                <i class="fas fa-eye" id="eyeIcon"></i>
+              </button>
+              <div class="input-line"></div>
+            </div>
+          </div>
+
+          <div id="errorBlock" class="error-block" role="alert" aria-live="polite" style="display:none">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span id="errorMsg">Credenciais inválidas</span>
+          </div>
+
+          <div id="lockBlock" class="lock-block" role="alert" style="display:none">
+            <i class="fas fa-ban"></i>
+            <span id="lockMsg">Conta bloqueada temporariamente</span>
+          </div>
+
+          <button type="submit" class="btn-login" id="btnLogin">
+            <span class="btn-text">Entrar no painel</span>
+            <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+            <span class="btn-loader" style="display:none"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+
+          <div class="form-footer">
+            <button type="button" class="recovery-link" id="recoveryLink">
+              <i class="fas fa-envelope"></i>
+              Esqueci minha senha
+            </button>
+          </div>
+        </form>
+
+        <div class="attempts-display" id="attemptsDisplay" style="display:none">
+          <div class="attempts-bar">
+            <div class="attempts-fill" id="attemptsFill"></div>
+          </div>
+          <span id="attemptsText"></span>
+        </div>
+      </div>
+
+      <div class="back-link">
+        <a href="index.html">
+          <i class="fas fa-chevron-left"></i>
+          Voltar ao site
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="admin-login.js"></script>
+</body>
+</html>
